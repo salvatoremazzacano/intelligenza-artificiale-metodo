@@ -31,30 +31,46 @@
 <meta name="twitter:description" content="The clarity of the prompt and of the way we communicate. The structure of the prompt, the way a project is organised on an AI platform (Instructions…">
 <meta name="twitter:image" content="https://salvatoremazzacano.github.io/intelligenza-artificiale-metodo/og-en.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Chapter", "@id": "https://salvatoremazzacano.github.io/intelligenza-artificiale-metodo/en/talk-like-you-prompt/#capitolo", "name": "Talk like you prompt", "alternativeHeadline": "The clarity of the prompt and of the way we communicate", "position": 4, "url": "https://salvatoremazzacano.github.io/intelligenza-artificiale-metodo/en/talk-like-you-prompt/", "inLanguage": "en", "author": {"@type": "Person", "name": "Salvatore Mazzacano", "url": "https://www.linkedin.com/in/salvatoremazzacano", "sameAs": ["https://www.linkedin.com/in/salvatoremazzacano"]}, "isPartOf": {"@type": "Book", "@id": "https://salvatoremazzacano.github.io/intelligenza-artificiale-metodo/en/#libro", "name": "From spell to method", "url": "https://salvatoremazzacano.github.io/intelligenza-artificiale-metodo/en/"}, "about": {"@type": "Thing", "name": "Artificial intelligence"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "From spell to method", "item": "https://salvatoremazzacano.github.io/intelligenza-artificiale-metodo/en/"}, {"@type": "ListItem", "position": 2, "name": "Talk like you prompt", "item": "https://salvatoremazzacano.github.io/intelligenza-artificiale-metodo/en/talk-like-you-prompt/"}]}]}</script>
+<script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Tinos:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&display=swap" rel="stylesheet">
 <style>
-/* VOICE  astrazione massima, solo il segno e le parole
-   IDEA   il negativo della copertina: triangolo bianco tagliato su nero, le lettere dell'indice escono da "Apri"
-   PICTURE bianco su nero; le lettere arrivano sparse e si mettono in ordine
-   COLOUR #fff e #000, nient'altro dentro le scene
-   TYPE   Jost come sulla copertina per segno e titoli, Times New Roman (Tinos di riserva) per i testi come nel PDF
-   LAYOUT laptop: scheda, poi desktop e telefono affiancati, tre fasi sotto; telefono: in colonna */
-:root{--bg:#fff;--ink:#000;--mute:#5a5a5a;--line:#d6d6d6;--card:#fff;--times:'Times New Roman',Times,Tinos,serif}
+/* VOICE  astrazione massima, solo il segno e le parole: identità e gesti del sito online, invariati
+   IDEA   il negativo della copertina: triangolo bianco tagliato su nero, lettere ammucchiate che si ricompongono
+   PICTURE il triangolo; le lettere arrivano sparse e si mettono in ordine (solo per chi non chiede movimento ridotto)
+   COLOUR nero, triangolo #fff, testi in bianco spento #EDEDE8 (17:1), grigi al 62% (≥ 7:1)
+   TYPE   Jost per segno, titoli e comandi, Literata per i testi
+   LAYOUT come online; in più: skip link, focus visibile, avanzamento, annunci per screen reader, target 44 px */
+:root{--times:Literata,Georgia,serif;--ink:#EDEDE8;--dim:rgba(237,237,232,.62);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:#000;color:#fff;font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+body{background:#000;color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
-button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.skip{position:fixed;left:max(18px,2.4vw);top:max(18px,3.2vh);z-index:60;background:#fff;color:#000;font:500 13px/1 Jost,sans-serif;letter-spacing:.08em;padding:15px 18px;text-decoration:none;transform:translateY(-200%);transition:transform .15s}
+.skip:focus{transform:none;outline:2px solid #fff;outline-offset:3px}
 .app{position:fixed;inset:0;container:sc/size;background:#000}
-/* ---------- comune alle scene ---------- */
-.sc{position:absolute;inset:0;overflow:hidden;touch-action:none;background:#fff;color:#000;--ease:cubic-bezier(.7,0,.2,1)}
+/* senza JavaScript il testo resta leggibile */
+.st{max-width:38em;margin:0 auto;padding:12vh 7vw;font:18px/1.6 var(--times)}
+.st a{color:var(--ink)}
+.js .st{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html:not(.js) .app{display:none}
+
+/* ---------- scene ---------- */
+.sc{position:absolute;inset:0;overflow:hidden;touch-action:pinch-zoom;background:#000;color:var(--ink);--ease:cubic-bezier(.7,0,.2,1);--cl:30cqw}
 .sc svg{display:block;width:100%;height:100%;overflow:visible}
 .sc path{fill:currentColor}
 .w,.g{display:inline-block;text-indent:0!important}
 .g{will-change:transform}
-.pg{position:absolute;overflow:hidden;font:400 clamp(13px,2.3cqh,18px)/1.45 var(--times);text-align:justify;hyphens:manual;touch-action:pan-y}
+.pgv .w{vertical-align:top}
+.pg{position:absolute;color:var(--ink);cursor:grab;user-select:none}
+.pg:focus-visible{outline:1px solid var(--ink);outline-offset:14px}
+.pg.drag{cursor:grabbing}
+.pgv{position:absolute;inset:0;overflow:hidden;font-kerning:none;font-variant-ligatures:none}
+.pgv.m{right:.6em}
+.pgv,.pgs{font:400 clamp(14.5px,2.15cqh,17px)/1.55 var(--times);text-align:justify;hyphens:manual}
 .pg p{margin:0}
 .pg p+p{text-indent:1.4em}
 .pg p.c,.pg h4+p,.pg .ch+p{text-indent:0}
@@ -64,85 +80,106 @@ button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .pg .li.c,.pg .ol.c{text-indent:0!important}
 .pg .note{font-size:.88em;text-indent:0;margin-top:.5em}
 .pg h4{font:italic 400 1.04em/1.25 var(--times);margin:.9em 0 .3em;text-align:left}
-.pg .ch{margin:0 0 1.5em;text-align:left}
-.pg .ch-n{display:none;font:500 .8em/1 Jost,sans-serif;letter-spacing:.12em;margin-bottom:.9em}
-.pg .ch h3{font:400 1.55em/1.12 var(--times);margin:0 0 .35em;text-wrap:balance}
+.pg .ch{margin:0 0 1.2em;text-align:left}
+.pg .ch-n,.pg .ch h3{display:none}
 .pg .ch-s{font-style:italic;text-indent:0!important;text-wrap:balance}
-.meta{position:absolute;font:500 11px/1.2 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
-.meta button{text-transform:inherit;letter-spacing:inherit;min-height:32px}
-.meta button:hover{text-decoration:underline;text-underline-offset:3px}
+.meta{position:absolute;font:500 11px/1.2 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;margin:0}
+.meta button{text-transform:inherit;letter-spacing:inherit;min-height:44px}
+.meta button,.lk,.ix button,.op{transition:opacity .2s,color .2s}
+@media (hover:hover){.meta button:not(:disabled):hover>span:not(.sr),.bk:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.m3 button:not(:disabled):hover{opacity:.62}}
 .rd{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
 .s2 .rd{opacity:1;visibility:visible;transition:opacity .6s .5s}
-@media (prefers-reduced-motion:reduce){.sc *{transition:none!important}}
 
-/* ---------- Negativo ---------- */
-.cc{background:#000;color:#fff;--cl:30cqw}
-.cc .mt{width:auto;position:absolute;left:calc(50cqw - 6.97cqh);top:24cqh;height:20cqh;aspect-ratio:241/346;transition:left 1s var(--ease),top 1s var(--ease),height 1s var(--ease);z-index:3}
-.cc .mt path{fill:#fff}
-.cc .home{position:absolute;left:10cqw;right:10cqw;top:49cqh;text-align:center;transition:opacity .45s,visibility 0s .45s}
-.cc .au{position:absolute;left:0;right:0;top:16cqh;text-align:center;font:500 clamp(13px,1.9cqh,16px)/1 Jost,sans-serif;letter-spacing:.2em;margin:0;transition:opacity .45s}
-.cc:not(.s0) .au{opacity:0}
-.cc .home .ht{font:500 clamp(17px,3.8cqh,32px)/1.1 Jost,sans-serif;margin:0 auto;max-width:none;letter-spacing:-.005em}
-.cc .home p{font:400 clamp(12px,2.2cqh,18px)/1.35 Jost,sans-serif;margin:.75em auto 0;max-width:30em;text-wrap:balance}
-.cc .home small{display:block;font:500 11px/1 Jost,sans-serif;letter-spacing:.16em;margin-top:2.2em}
-.cc .op{display:inline-flex;flex-direction:column;align-items:center;gap:12px;margin-top:3.2em;font:500 12px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:10px 16px;min-height:44px}
-.cc .op svg{width:14px;height:34px;animation:bob 2.2s ease-in-out infinite}
-.cc .op path{fill:none;stroke:#fff;stroke-width:1.3}
-.cc .op:hover svg{animation-duration:1s}
+.mt{position:absolute;left:calc(50cqw - 6.97cqh);top:24cqh;height:20cqh;aspect-ratio:241/346;transition:left 1s var(--ease),top 1s var(--ease),height 1s var(--ease);z-index:3;cursor:default}
+.mt path{fill:#fff}
+.s1 .mt{cursor:pointer}
+.mt:focus-visible{outline-offset:8px}
+.home{position:absolute;left:10cqw;right:10cqw;top:49cqh;text-align:center;transition:opacity .45s,visibility 0s .45s}
+.au{position:absolute;left:0;right:0;top:16cqh;text-align:center;font:500 clamp(13px,1.9cqh,16px)/1 Jost,sans-serif;letter-spacing:.2em;margin:0;transition:opacity .45s}
+.sc:not(.s0) .au{opacity:0}
+.home h1{font:500 clamp(17px,3.8cqh,32px)/1.1 Jost,sans-serif;margin:0 auto;letter-spacing:-.005em}
+.home p{font:400 clamp(13px,2.2cqh,18px)/1.35 Jost,sans-serif;margin:.75em auto 0;max-width:30em;text-wrap:balance}
+.op{display:inline-flex;flex-direction:column;align-items:center;gap:12px;margin-top:3.2em;font:500 12px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:12px 18px;min-height:44px;min-width:44px}
+.op svg{width:14px;height:34px;animation:bob 2.2s ease-in-out 3}
+.op path{fill:none;stroke:var(--ink);stroke-width:1.3}
+.op:hover svg,.op:focus-visible svg{animation:bob 1.4s ease-in-out infinite}
+.op span{text-decoration:underline transparent;text-decoration-thickness:1px;text-underline-offset:5px;transition:text-decoration-color .2s}
+.op:hover span,.op:focus-visible span{text-decoration-color:currentColor}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
-.cc:not(.s0) .home{opacity:0;visibility:hidden;pointer-events:none}
-.cc .ix{position:absolute;left:var(--cl);right:10cqw;top:31cqh;bottom:8cqh;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;justify-content:flex-start;font-size:clamp(15px,3cqh,26px);visibility:hidden}
-.cc.s1 .ix{visibility:visible}
-.cc .ix button{display:grid;grid-template-columns:2.4em 1fr;align-items:baseline;width:100%;text-align:left;line-height:1.18;padding:.15em 0;min-height:30px}
-.cc .ix i{font-style:normal;font-size:.5em;letter-spacing:.12em}
-.cc .ix button:hover .w,.cc .ix button:focus-visible .w{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
-.cc .ix button:focus-visible{outline:0}
-.cc.s1 .mt{left:var(--cl);top:7cqh;height:17cqh}
-.cc.s2 .mt{left:var(--cl);top:7cqh;height:17cqh}
-.cc.s1 .mt{cursor:pointer}
-.cc .rh{position:absolute;left:calc(var(--cl) + 11.84cqh + 2.5cqw);right:10cqw;top:7cqh;height:17cqh;display:flex;align-items:flex-end;font:500 clamp(15px,3cqh,26px)/1.18 Jost,sans-serif;margin:0}
-.cc .rh span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.cc .pg{left:var(--cl);right:22cqw;top:31cqh;bottom:15cqh;touch-action:none;color:#fff;cursor:grab;user-select:none}
-.cc .pg.drag{cursor:grabbing}
-.cc .pg .ch{margin-bottom:1.2em}.cc .pg .ch h3{display:none}
-.cc .bk{display:inline-flex;align-items:center;gap:.7em}
-.cc .bk svg{width:18px;height:12px}
-.cc .bk path{fill:none;stroke:currentColor;stroke-width:1.4}
-.cc .m1{left:var(--cl);bottom:4.5cqh}
-.cc .m3{right:22cqw;bottom:4.5cqh;display:flex;align-items:center;gap:6px}
-.cc .m3 button{font-size:18px;min-width:40px;min-height:40px;letter-spacing:0}
-.cc .m3 button:disabled{opacity:.3;cursor:default}
+.sc:not(.s0) .home{opacity:0;visibility:hidden;pointer-events:none}
+.ixw{position:absolute;left:var(--cl);right:10cqw;top:31cqh;bottom:8cqh;visibility:hidden}
+.s1 .ixw{visibility:visible}
+.ix{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;font-size:clamp(15px,3cqh,26px)}
+.ix button{position:relative;display:grid;grid-template-columns:2.4em 1fr;align-items:baseline;width:100%;text-align:left;line-height:1.18;padding:.17em 0;min-height:36px}
+.ix i{font-style:normal;font-size:.5em;letter-spacing:.12em}
+@media (hover:hover){.ix:hover button:not(:hover),.ix:has(button:focus-visible) button:not(:focus-visible){opacity:.45}}
+.ix:has(button:focus-visible) button:not(:focus-visible){opacity:.45}
+.ix button:hover .w,.ix button:focus-visible .w{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.ix button:focus-visible{outline-offset:6px}
+/* triangolo dell'indice: le due metà si aprono appena e compare 'copertina' */
+.mt path{transition:transform .35s cubic-bezier(.2,.75,.15,1)}
+.mtl{position:absolute;left:var(--cl);top:calc(24cqh + 10px);font:500 11px/1 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0;opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .25s;pointer-events:none;display:flex;gap:.7em;align-items:center}
+.mtl svg{width:14px;height:10px}.mtl path{fill:none!important;stroke:currentColor;stroke-width:1.4}
+.s1 .mt:focus-visible~.mtl{opacity:1;transform:none}
+.s1 .mt:focus-visible .p1{transform:translateX(-7px)}.s1 .mt:focus-visible .p2{transform:translateX(7px)}
+@media (hover:hover){.s1 .mt:hover~.mtl{opacity:1;transform:none}.s1 .mt:hover .p1{transform:translateX(-7px)}.s1 .mt:hover .p2{transform:translateX(7px)}}
+.s1 .mt,.s2 .mt{left:var(--cl);top:7cqh;height:17cqh}
+.rh{position:absolute;left:calc(var(--cl) + 11.84cqh + 2.5cqw);right:10cqw;top:7cqh;height:17cqh;display:flex;align-items:flex-end;font:500 clamp(15px,3cqh,26px)/1.18 Jost,sans-serif;margin:0}
+.rh span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pg{left:var(--cl);right:22cqw;top:31cqh;bottom:15cqh}
+.bk{display:inline-flex;align-items:center;gap:.7em;padding-right:8px}
+.bk svg{width:18px;height:12px}
+.bk path{fill:none;stroke:currentColor;stroke-width:1.4}
+.m1{left:var(--cl);bottom:4.5cqh}
+.m3{right:22cqw;bottom:4.5cqh;display:flex;align-items:center;gap:4px}
+.m3 button{font-size:18px;min-width:44px;letter-spacing:0}
+.m3 button:disabled{opacity:.3;cursor:default}
+.pb{position:absolute;left:var(--cl);right:22cqw;bottom:11cqh;height:1px;background:rgba(237,237,232,.28)}
+.pb i{position:absolute;left:0;top:-1px;height:3px;background:var(--ink);width:0;transition:width .35s cubic-bezier(.2,.75,.15,1)}
 @container sc (max-width:560px){
- .cc{--cl:7cqw}
- .cc .op{font-size:11px}
- .cc .mt{top:21cqh;height:20cqh;left:calc(50cqw - 6.97cqh)}
- .cc .au{top:15cqh}
- .cc .home{top:46cqh;left:8cqw;right:8cqw}
- .cc .home .ht{font-size:25px}.cc .home p{font-size:15.5px}
- .cc .ix{top:22cqh;right:7cqw;bottom:5cqh;font-size:18px}
- .cc.s1 .mt{left:var(--cl);top:8.5cqh;height:9cqh}
- .cc.s2 .mt{left:var(--cl);top:8.5cqh;height:9cqh}
- .cc .rh{left:calc(var(--cl) + 9cqh * .6965 + 14px);right:7cqw;top:8.5cqh;height:9cqh;font-size:18px;line-height:1.15}
- .cc .rh span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
- .cc .pg{left:var(--cl);right:7cqw;top:23.5cqh;bottom:13cqh;font-size:16.5px}
- .cc .m1{bottom:3.6cqh}
- .cc .m3{right:5cqw;bottom:2.6cqh}
+ .sc{--cl:7cqw}
+ .op{font-size:11px}
+ .mt{top:21cqh;height:20cqh;left:calc(50cqw - 6.97cqh)}
+ .au{top:15cqh}
+ .home{top:46cqh;left:8cqw;right:8cqw}
+ .home h1{font-size:25px}.home p{font-size:15.5px}
+ .ixw{top:22cqh;right:7cqw;bottom:5cqh}
+ .ix{font-size:18px}
+ .ix button{min-height:44px;align-items:center}
+ .s1 .mt,.s2 .mt{left:var(--cl);top:8.5cqh;height:9cqh}
+ .mtl{display:none}
+ .rh{left:calc(var(--cl) + 9cqh * .6965 + 14px);right:7cqw;top:8.5cqh;height:9cqh;font-size:18px;line-height:1.15}
+ .pg{left:var(--cl);right:7cqw;top:23.5cqh;bottom:14cqh}
+ .pgv,.pgs{font-size:16.5px}
+ .m1{bottom:2.6cqh}
+ .m3{right:5cqw;bottom:2.6cqh}
+ .pb{right:7cqw;bottom:calc(2.6cqh + 56px)}
 }
-.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.ls{position:fixed;top:max(18px,3.2vh);right:calc(max(18px,2.4vw) + 52px);z-index:40;height:44px;display:flex;align-items:center;gap:10px;font:500 12px/1 Jost,sans-serif;letter-spacing:.16em;color:#fff}
-.ls span{opacity:1}.ls a{color:#fff;opacity:.55;text-decoration:none;padding:14px 2px}.ls a:hover,.ls a:focus-visible{opacity:1}
-.ls span::after{content:"/";margin-left:10px;opacity:.35}
-.lk{position:fixed;top:max(18px,3.2vh);right:max(18px,2.4vw);z-index:40;display:grid;place-items:center;width:44px;height:44px;color:#fff;opacity:.85;transition:opacity .2s}
-.lk:hover,.lk:focus-visible{opacity:1}
+.ls{position:fixed;top:max(18px,3.2vh);right:calc(max(18px,2.4vw) + 52px);z-index:40;height:44px;display:flex;align-items:center;font:500 12px/1 Jost,sans-serif;letter-spacing:.16em;color:var(--ink)}
+.ls a{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0 6px;color:var(--dim);text-decoration:none;transition:color .2s}
+.ls>span:first-child{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0 6px}
+.ls a:hover,.ls a:focus-visible{color:var(--ink)}
+.ls .sl{opacity:.35}
+.lk{position:fixed;top:max(18px,3.2vh);right:max(18px,2.4vw);z-index:40;display:grid;place-items:center;width:44px;height:44px;color:var(--ink)}
+@media (hover:hover){.lk:hover{opacity:.62}}
 .lk svg{width:20px;height:20px;fill:currentColor}
-.lk:focus-visible{outline:1px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+ .sc *,.sc path,.pb i,.skip{transition:none!important}
+ .op svg,.op:hover svg,.op:focus-visible svg{animation:none}
+}
+@media (forced-colors:active){
+ .mt path,.op path{fill:CanvasText;stroke:CanvasText}
+ .pb{background:GrayText}.pb i{background:Highlight}
+}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="app" id="app"></div>
-<nav class="ls" aria-label="Language"><span aria-current="page">EN</span><a href="../../parla-come-prompti/" hreflang="it" lang="it">IT</a></nav>
-<a class="lk" href="https://www.linkedin.com/in/salvatoremazzacano" target="_blank" rel="me noopener" aria-label="Salvatore Mazzacano on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.83v1.54h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.02c0-1.2-.02-2.74-1.67-2.74-1.67 0-1.93 1.3-1.93 2.65V21h-4z"/></svg></a>
-<main id="testo" class="sr"><nav aria-label="Breadcrumb"><a href="../">From spell to method</a>, writings on artificial intelligence by Salvatore Mazzacano</nav>
+<nav class="ls" aria-label="Language"><span aria-current="page">EN</span><span class="sl" aria-hidden="true">/</span><a href="../../parla-come-prompti/" hreflang="it" lang="it">IT</a></nav>
+<a class="lk" href="https://www.linkedin.com/in/salvatoremazzacano" target="_blank" rel="me noopener" aria-label="Salvatore Mazzacano on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.83v1.54h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.02c0-1.2-.02-2.74-1.67-2.74-1.67 0-1.93 1.3-1.93 2.65V21h-4z"/></svg></a>
+<div id="live" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="st" id="st"><nav aria-label="Breadcrumb"><a href="../">From spell to method</a>, writings on artificial intelligence by Salvatore Mazzacano</nav>
 <article><header><p>04</p><h1>Talk like you prompt</h1><p><em>The clarity of the prompt and of the way we communicate</em></p><p>by <a href="https://www.linkedin.com/in/salvatoremazzacano" rel="author">Salvatore Mazzacano</a></p></header>
 <p>The structure of the prompt, the way a project is organised on an AI platform (Instructions, Context, Memory) and all the other components needed to make yourself understood by these systems, force me to put my ideas in order.</p>
 <p>This effort to be clear to the machine (and, deep down, to myself too) is stripping away the aura of magic that AI has. I remember the early Google, with its «I’m Feeling Lucky» button, which with a few clumsy words was ready to whisk the user off to the site they were looking for. Then that button was removed, maybe because there were more important things to offer users, or maybe because, after all, that button didn’t work that well. Because in the end, to get good search results, you had to talk the way Google liked.</p>
@@ -155,11 +192,27 @@ button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 <p>The prompt in its most detailed and arid form is perhaps the most mechanical and precise version of communicating with words. A sort of machine language of spoken language. The binary code of conversation, for when a more practical language can’t be used yet. Either way, the doubt remains:</p>
 <p>Are we sure that the liberties we take in simplifying, “by feel”, the messages we give people still make those messages effective? Are we really understood when we take so many details for granted?</p>
 <p>What gets understood, what remains of what we give, and say, to others?</p></article>
-<nav aria-label="More writings"><p><a href="../message-and-or-meaning/" rel="prev">Message and/or meaning</a> <a href="../its-not-just-us/" rel="next">It’s not just us</a></p><h2>Index</h2><ol><li><a href="../the-stuff-dreams-are-made-of-is-quite-a-headache/">The stuff dreams are made of is quite a headache</a>. Thinking vs. recognising thought processes</li><li><a href="../prompt-boy-prompt/">Prompt, boy, prompt</a>. The satisfaction, wonder and allure of the output</li><li><a href="../message-and-or-meaning/">Message and/or meaning</a>. Reflections from reading Douglas R. Hofstadter’s Gödel, Escher, Bach: an Eternal Golden Braid</li><li><a href="../talk-like-you-prompt/">Talk like you prompt</a>. The clarity of the prompt and of the way we communicate</li><li><a href="../its-not-just-us/">It’s not just us</a>. AI as a meta-subject at the designers’ table</li><li><a href="../what-to-do-when-anything-can-be-done/">What to do when anything can be done</a>. All philosophers and no craftsmen?</li><li><a href="../admiration-and-wonder-in-works-made-with-ai/">Admiration and wonder in works made with AI</a>. What sound does applause make if no one is listening?</li><li><a href="../the-ai-pioneers/">The AI pioneers</a>. When the mechanics take the wheel</li><li><a href="../aranzulla-loses-his-job-because-of-or-thanks-to-ai/">Aranzulla loses his job because of (or thanks to) AI</a>. If the internet blows up, at least let’s enjoy the warmth</li></ol></nav></main>
+<nav aria-label="More writings"><p><a href="../message-and-or-meaning/" rel="prev">Message and/or meaning</a> <a href="../its-not-just-us/" rel="next">It’s not just us</a></p><h2>Index</h2><ol><li><a href="../the-stuff-dreams-are-made-of-is-quite-a-headache/">The stuff dreams are made of is quite a headache</a>. Thinking vs. recognising thought processes</li><li><a href="../prompt-boy-prompt/">Prompt, boy, prompt</a>. The satisfaction, wonder and allure of the output</li><li><a href="../message-and-or-meaning/">Message and/or meaning</a>. Reflections from reading Douglas R. Hofstadter’s Gödel, Escher, Bach: an Eternal Golden Braid</li><li><a href="../talk-like-you-prompt/">Talk like you prompt</a>. The clarity of the prompt and of the way we communicate</li><li><a href="../its-not-just-us/">It’s not just us</a>. AI as a meta-subject at the designers’ table</li><li><a href="../what-to-do-when-anything-can-be-done/">What to do when anything can be done</a>. All philosophers and no craftsmen?</li><li><a href="../admiration-and-wonder-in-works-made-with-ai/">Admiration and wonder in works made with AI</a>. What sound does applause make if no one is listening?</li><li><a href="../the-ai-pioneers/">The AI pioneers</a>. When the mechanics take the wheel</li><li><a href="../aranzulla-loses-his-job-because-of-or-thanks-to-ai/">Aranzulla loses his job because of (or thanks to) AI</a>. If the internet blows up, at least let’s enjoy the warmth</li></ol></nav></div>
 <script>
 {
 const B=[{"n": 1, "title": "The stuff dreams are made of is quite a headache", "sub": "Thinking vs. recognising thought processes", "page": 5, "blocks": [{"t": "p", "x": "The excitement and naivety of our first encounters with AI are touching."}, {"t": "p", "x": "Like children in front of the magic mirror, we make wishes, we compose short or long-winded spells. We marvel at the result."}, {"t": "p", "x": "If the spell works, we feel as if the AI has read our mind. It almost looks like the evolution of the «I’m Feeling Lucky» button in the early versions of Google, but back then it was “only” about finding the information you were looking for; here it’s about bringing a “wish” to life, making it real."}, {"t": "p", "x": "As long as the request is simple, the result is more or less guaranteed. When the request gets complicated, the game suddenly turns into an exercise in introspection."}, {"t": "p", "x": "What do I really want? How do I want it? With which features? And many, many other details…"}, {"t": "p", "x": "Over time, one unsatisfying result after another, you start to understand that you need a plan. You need to be clear about what you want. No mind reading: we have to be detailed. And to be detailed we really have to know what we want. Not only that: we have to know the elements our wish is made of, we have to know the process through which our wish can come true. We may not know all of this exactly, but whatever we do have must be handed over."}, {"t": "p", "x": "So this is what the stuff of dreams (the less abstract ones) is made of: awareness of the details."}, {"t": "p", "x": "Describing it to the AI, in a chat, is the easiest way for ordinary people like us, but that chat, if it isn’t organised, can easily turn into quite a tangle."}, {"t": "p", "x": "And after all, the way we think has nothing to do with the linearity of an algorithm. Ideas appear in our mind, called up by who knows how many stimuli, and which ones, more or less conscious. That’s more or less what AI does too."}, {"t": "p", "x": "If we look up how AI “thinks”, we find out that, broadly speaking, it replicates the logic and structure of the brain. No “computer” algorithms but neural networks: stuff that has more to do with cognitive science than with mathematics. In AI, the immediacy and the unfathomable nature of human thought are replicated. It’s that structure, that dynamic, that gives it the qualities and the performance that fascinate us (together, of course, with a computing power that only our times make possible)."}, {"t": "p", "x": "But I believe that the conversational form of interaction, which implies solving a problem with a spell or, at most, with a dialogue, isn’t the ideal way to bring clarity to my wish."}, {"t": "p", "x": "A schematic example: picture a long dialogue with the AI in its final stages; a dialogue to get the output you want. The last exchanges, for instance, might be finishing touches. The heart of the wish will be concentrated in certain interactions, repeated and expanded in others with further additions, regenerated by the AI as an answer with just as many additions… and so on and so forth… In short, a joint debate to build a working spell, which keeps getting longer, as detailed as it is scattered across the conversation. This may be how we talk, but it isn’t how we design."}, {"t": "p", "x": "Designing requires a method. And the algorithm is perhaps the best method for identifying the single elements and the single stages of a process. So I discover that the prompt as a solid body, as the perfect spell, is an output, not the input. And to build the prompt (an element of dialogue, a spoken wish) you need method, you need the algorithm."}, {"t": "p", "x": "We’re back to the mechanics of coding, because this is the method people use to put a process in order. An approach that doesn’t simulate the way our brain thinks, but makes our thoughts clear."}, {"t": "p", "x": "I think of all the times when, for work, I had to write the rationale behind the choices made or reconstruct how a project evolved. Most of the time it was an intellectual exercise. I did it smiling, thinking that I was actually forcing a rationality onto creative processes that, in reality, had unfolded (in the minds of one or more people) according to unfathomable dynamics."}, {"t": "p", "x": "In short, I was extracting the algorithm of a creative process. That algorithm then became a plausible line of reasoning leading to a result. A line of reasoning that may even have existed in the minds of the creatives, but that certainly didn’t unfold in neatly defined, deterministic stages, like a satisfying domino effect. To get satisfying results from AI, I discover that the algorithm, the method, at last becomes essential."}, {"t": "p", "x": "If the method used to be a rough sketch of the path to follow, using AI effectively means recognising and creating, at every stage of making a project, a tile on the path to step on."}, {"t": "p", "x": "At the end of the path you’ll have two things: the final prompt (the spell that makes the project real) and a workflow (the logical process that makes the wish come true)."}, {"t": "p", "x": "The workflow is:"}, {"t": "li", "x": "Controllable in every part: it is, in fact, a thought put in order, in which every stage, every ingredient, every operation can be identified and checked."}, {"t": "li", "x": "Independent of the output: the same algorithm could ideally work for boxing bottles or sorting parcels, if the logic were the same."}, {"t": "p", "x": "Being aware of a prompt means having “unrolled” those instructions into an algorithm. The algorithm can then be the best tool for producing and editing a prompt. Spreading the elements and stages of the process across a workflow lets you work precisely on each of them."}, {"t": "p", "x": "When we create a project, we’re creating workflows, and most of them are probably versatile, because the method they describe could be useful in fields other than the one they were created for."}, {"t": "p", "x": "I’m convinced that the big AI platforms will soon let us build instructions through an interface that simulates an algorithm."}]}, {"n": 2, "title": "Prompt, boy, prompt", "sub": "The satisfaction, wonder and allure of the output", "page": 10, "blocks": [{"t": "p", "x": "AI’s output is proportional to the mental and descriptive skills of whoever writes the prompt."}, {"t": "p", "x": "A child’s scribble will be beautiful in their own eyes, because beauty lies in the eyes (and in the skills) of the beholder. In the same way, the possible outcome of the scribble that will satisfy them is already hidden in the mind of whoever writes the prompt. That output will mirror their creative power with AI. There is one thing to watch out for, though: the possibility of a result that goes beyond the boundary of what we asked for, that takes us into new territory."}, {"t": "p", "x": "Venturing into new territory thanks to AI is certainly an opportunity to expand your skills, but careful: you may not have the skills to judge that work."}, {"t": "p", "x": "Our scribble will be beautiful and sometimes dangerously astonishing, until we grow up and learn to draw even better. Sometimes (it depends on the context) caution can help: being aware that we’re settling, spotting weak points. Asking ourselves: who should judge this output? Am I enough? What skills would it take to judge it properly?"}]}, {"n": 3, "title": "Message and/or meaning", "sub": "Reflections from reading Douglas R. Hofstadter’s Gödel, Escher, Bach: an Eternal Golden Braid", "page": 12, "blocks": [{"t": "p", "x": "The author asks a question:"}, {"t": "p", "x": "Does a message contain its meaning in itself, or not?"}, {"t": "p", "x": "The example the author uses is DNA. He wonders whether a strand of DNA contains in itself everything needed for anyone – even an alien – to extract its inner message, that is, the human being that DNA encodes. DNA needs specific conditions for its inner message to unfold. These instructions on how to interpret the message are not explicitly contained in the code. The author suggests that they could potentially be worked out (unlikely, but possible)."}, {"t": "p", "x": "Speculating a little along the lines of these questions:"}, {"t": "p", "x": "If we write a prompt, we can’t be sure that whoever interprets it (the AI) has all the context it needs to generate the inner message, that is, the output we expect. What’s more, when AI is used in design the doubt grows even stronger, because there the output is a result whose prompt mostly describes the ideation process, rather than the finished result."}, {"t": "p", "x": "The author gives another example: he describes the characteristics of Bach’s music (classical) and Cage’s (noises/silences) to show the different levels of cultural baggage (context) needed to grasp the emotions the music wants to convey. The emotions are the output, the real message."}, {"t": "p", "x": "Structured music (Bach) paradoxically requires less context than music that has no structure (Cage)."}, {"t": "p", "x": "I look for connections between this example and the work of a designer supported by AI:"}, {"t": "p", "x": "Creative work with AI, more than other activities, requires being aware of, defining, structuring and putting into words the cultural context that will ultimately generate the desired emotion. Asking AI to generate something that stirs an emotion means giving it the context it needs to generate output that will be interpreted within that same context. In practice, to get AI to write a piece in the style of Cage, you need to know the necessary context and give it to the AI."}, {"t": "p", "x": "It’s an analytical exercise in feeling; a process that is, first of all, introspective. Fortunately, to avoid drifting out of scope, the design method becomes (at last) the essential point of reference. The artistic act in design is no longer that crazed demon capable – for example – of sweeping away the coherence of a design path in favour of an aesthetic epiphany that struck during the night. Creativity can finally be governed and made coherent."}, {"t": "p", "x": "The most artistic, abstract and creative process fits into a process that has more to do with chemistry, with the scientific method. Because design is still a method, right?"}]}, {"n": 4, "title": "Talk like you prompt", "sub": "The clarity of the prompt and of the way we communicate", "page": 15, "blocks": [{"t": "p", "x": "The structure of the prompt, the way a project is organised on an AI platform (Instructions, Context, Memory) and all the other components needed to make yourself understood by these systems, force me to put my ideas in order."}, {"t": "p", "x": "This effort to be clear to the machine (and, deep down, to myself too) is stripping away the aura of magic that AI has. I remember the early Google, with its «I’m Feeling Lucky» button, which with a few clumsy words was ready to whisk the user off to the site they were looking for. Then that button was removed, maybe because there were more important things to offer users, or maybe because, after all, that button didn’t work that well. Because in the end, to get good search results, you had to talk the way Google liked."}, {"t": "p", "x": "Now, as far as I can tell, to make myself understood by AI I have to learn to talk the way AI likes. But maybe this time there’s something positive in it. I don’t see this “AI language” as a coded language. The instructions we give AI will still be in our own language, not written in some other specialised system of symbols (HTML, the musical stave, binary code…). If anything, it seems to me a way of explaining things as thoroughly, coherently and methodically as possible. Calling it natural language may be going too far, but it is certainly a language whose body of information can work for both people and machines."}, {"t": "p", "x": "Unlike traditional code, made of symbols and syntax as precise as they are distant from natural language, the language of AI uses our vocabulary and can understand our “normal” way of speaking. But if we really want to be understood, keeping the margin of error as small as possible, then we need more method, more structure. And despite this harnessing of language in strict, AI-tailored practices, that same information – well structured, meticulous, bordering on redundant – can be read and interpreted by anyone."}, {"t": "p", "x": "If I communicate clearly with AI, ideally I’ll be doing the same with anyone else who reads that information. Of course, style and poetry will step aside here to make room for the unambiguous; still, this will lead to a clarity of the message that we might call “scientific”."}, {"t": "p", "x": "Let’s go one step further. Let’s pretend that this kind of communication made for AI – a bit cold, peremptory, well structured – contains everything needed to be clearly understood when you want to give instructions on how to carry out tasks. I wonder: so when we communicate with people, are we really clear?"}, {"t": "p", "x": "If the structure of a prompt is clearly and almost unambiguously understandable to people, are other, more casual and natural forms of message really effective?"}, {"t": "p", "x": "In a conversation between people, other factors certainly come into play. On one hand there are other, non-verbal codes; on the other, there are things that shape the way we talk to each other: for instance, whether the person we’re talking to already knows us and our way of speaking, whether they know the subject well or not, whether they know the context, whether they know the details underlying the key concepts, and who knows how many other things… On closer inspection, the “naturalness” of the way we communicate lets us skip over the elements of our prompt (context, memory, skills)."}, {"t": "p", "x": "The prompt in its most detailed and arid form is perhaps the most mechanical and precise version of communicating with words. A sort of machine language of spoken language. The binary code of conversation, for when a more practical language can’t be used yet. Either way, the doubt remains:"}, {"t": "p", "x": "Are we sure that the liberties we take in simplifying, “by feel”, the messages we give people still make those messages effective? Are we really understood when we take so many details for granted?"}, {"t": "p", "x": "What gets understood, what remains of what we give, and say, to others?"}]}, {"n": 5, "title": "It’s not just us", "sub": "AI as a meta-subject at the designers’ table", "page": 18, "blocks": [{"t": "p", "x": "The way I use AI means I lose nothing of the starting information, or of the information produced along the way, to build efficiently and coherently the various “semi-finished products” that will eventually make up the final output."}, {"t": "p", "x": "The advantage is coherence, and actually taking into account and applying the whole system of values/imagery/features/promise… It’s easy to show off, make things up, embellish them and… complicate them. It’s just as easy to lose the thread and realise too late that you’ve lost sight of the concept."}, {"t": "p", "x": "Think of a product/service. There’s an idea, a promise made to users and a plausible solution. There’s a brand that will be the key element of identity on which to build the offer."}, {"t": "p", "x": "The offer isn’t: «a thingy that does this thing». The offer is an experience. Building the experience from an idea and a brand is quite a challenge. It’s also hard to keep it coherent from the macro (the logo, the claim, etc.) to the micro (the fourth-level screen of the app)."}, {"t": "p", "x": "An AI agent that gathers the information available on a product/service to be developed (however little or much there is: even just a brand identity and an idea of what that product should do) won’t just be a talking “memory”."}, {"t": "p", "x": "It’s the state of the art of an idea, which can tell us about itself, which can push us to develop it in all its aspects and which grows richer over time with our decisions; and as it keeps talking about itself and gathering details, it becomes the talking version of everything produced to make the product-service real. Every new step taken in the project becomes part of that memory, which can potentially suggest the next steps and point out what is coherent and what isn’t."}, {"t": "p", "x": "Example: given the brand’s high-level guidelines (high-level brand identity, look and feel, mission, purpose…) we can start asking the agent to explore the ways the product will talk to us, and how it will be represented visually and in its interactions. The agent can help us turn those high-level ideas into realistic copy and screens, which help us evaluate, make changes, change direction, and choose the best result from increasingly detailed outputs, always coherent with the higher-level ideas that hold them up. Once the specific features of the product-service are clear, the communication and interface approach can be brought down to reality, and the AI agent can help produce detailed copy and screens."}, {"t": "p", "x": "Think, too, of how much richer in detail its approach can become (thanks to any additional information we give it: about the industry, about the types of target users, about their information needs that other departments will have researched)."}, {"t": "p", "x": "All this information has always been useful, but it was hard to keep all of it properly in mind for every output. You can’t always remember everything, you can’t always digest everything."}, {"t": "p", "x": "So the designer, in partnership with AI, roams among ideas, consults the overall memory, selects/enriches, and takes small steps forward through the stages of the project. These outputs become new historical knowledge of the project. With AI alongside, the designer enriches that knowledge and talks to it. Of course, it won’t all be so linear and smooth, but thanks to this help even an idea that came out of nowhere, who knows how, can be used in the project without upending it or weakening its coherence. And in the end you’ll have created not only the product/service but also a “safe” way of creating it, of designing."}, {"t": "p", "x": "There’s a new “subject” accompanying the design process. It has memory, it has the right to speak, it makes proposals. It isn’t just one more subject sitting at the table. It’s a meta-subject that influences the design method. Potentially, AI is like sourdough starter: you feed it with every batch, it evolves on the basis of the previous “loaves” and enriches the ones to come. This subject that helps us make the product-service can be made flexible for other projects, learn our design approach one project after another, and refine the quality of its contribution."}]}, {"n": 6, "title": "What to do when anything can be done", "sub": "All philosophers and no craftsmen?", "page": 21, "blocks": [{"t": "p", "x": "Let’s imagine three possible directions of professional growth that AI seems to open up."}, {"t": "ol", "x": "More efficiency. In the same amount of time you do more (or you do the same things with lots more free time). The key task is judging the output: approving it, having AI refine it, or refining it yourself."}, {"t": "ol", "x": "More skills. You do things outside your comfort zone. You widen your range, because AI adds directions and actions to our ideas that go beyond what we could imagine. In this case it would help to have the sensitivity and the skills to judge/validate these incursions. Then again, if you never try, you’ll never acquire certain skills. It’s a direction that expands your professional territory."}, {"t": "ol", "x": "More specialisation. You do harder things within your own field. It’s our professionalism that takes bolder steps: imagining more complex things, tackling them from higher up. You master your field more broadly and stretch your comfort zone. This direction adds territory too, but in the same field."}, {"t": "p", "x": "In all three cases, the choice to take those extra steps is personal, and depends on your sensitivity and on how much effort you’re willing to put into moving forward. But the very chance to weigh up those possibilities for growth is in itself the advantage, the privilege AI offers to anyone."}, {"t": "p", "x": "AI makes taking new roads seem plausible. That potential openness is its potential. The barrier to entry is really minimal, both financially and in terms of the specific skills needed to get started. A prompt is enough to understand whether an idea is worth pursuing, to weigh up what to do, to start with a prototype and get a feel for it."}, {"t": "p", "x": "Who knows how many ideas (and, sure, how many bad ideas) will take shape. Who knows how many have already been forgotten because the people who had them thought it impossible to give them form."}, {"t": "p", "x": "If with AI we can become more capable and do more things, the question then is: what to do? The quality of the idea becomes the only thing that sets it apart, since making it real will almost certainly give it a flashy appeal bordering on the seizure-inducing."}, {"t": "p", "x": "The aesthetic allure of a product/service, and of art itself, may lose relevance if everything is super cool. The art of amazing may go back to being about the idea, the concept. Who knows, maybe we’ll all be a bit more like philosophers, ready to be moved by slashed canvases."}]}, {"n": 7, "title": "Admiration and wonder in works made with AI", "sub": "What sound does applause make if no one is listening?", "page": 23, "blocks": [{"t": "p", "x": "Now that we’ve entered the “anything is possible” perspective with AI, why be amazed?"}, {"t": "p", "x": "What deserves attention, respect, admiration, desire, even envy?"}, {"t": "p", "x": "Maybe as a reaction to the wave of artificial creativity, to protect whatever my unconscious still believes deserves protecting in human creativity, for some time now I’ve reacted with a priori suspicion to stimuli that may have been generated by AI. A sort of filter that makes me hesitate before being moved. The thing is, I don’t know who to credit for what I’m seeing. For example, beyond the emotion a video wants to give me, what other emotions am I allowed to feel without feeling ridiculous? Does it make sense to admire the author for the editing, the choice of colours, the focus… Were these choices made by a person? What deserves my applause? Who am I clapping for? Who should I thank?"}, {"t": "p", "x": "The probabilistic flair of an output that can still give us good vibes leaves empty that part of the experience which is imagining the artist at work. In its most childlike dynamic: the urge to imitate."}, {"t": "p", "x": "Even the most ordinary outputs at work lose their emotional power. Well-made slides, for example. If a beautiful slide used to be a sign of the author’s skill / aesthetic sense / visual and communication talent, now it’s just the skill of AI putting its thoughts in order. In short, a slide that’s too beautiful might even raise some doubts about the real substance of what the author is telling us during the presentation. There’s no more admiration for the author of the presentation as a piece of communication; all that’s left is to consider its content (assuming it’s all their own work)."}, {"t": "p", "x": "So I have a basic mistrust of beauty produced with AI (let’s not even consider those outputs that are all “beautiful in the same way”, the ones they call “AI slop”)."}, {"t": "p", "x": "Let’s think in extremes: in museums, in churches, or in places with a high concentration of art, we’ve probably all said: «think how long that must have taken». Behind that sentence lies an awareness (however vague) not only of the author’s practical mastery, but also of the time physically spent on what we’re looking at, of the care put into it (even superfluous and invisible to most), of the author’s growth during that time, of the physical effort. In short, while it’s true that whoever looks at a work enjoys the work itself and interprets it freely, that free interpretation still draws on what the viewer knows or imagines about the artist and their creative process. There it is: admiration for the author is part of experiencing the work."}, {"t": "p", "x": "But then, if to create with AI the author only has to “conceive” the work, AI is merely the unremarkable executor that carries it out."}, {"t": "p", "x": "The quality of a contemporary artist lies in “conceiving” an idea. In being the first to arrive at a thought and find a way to express it to themselves. Whether that way is understandable to others is perhaps secondary."}, {"t": "p", "x": "With AI we’re all potential contemporary artists, producing things that are potentially all gorgeous. Maybe that’s the reason for the filter that protects me from all this “gorgeousness”."}]}, {"n": 8, "title": "The AI pioneers", "sub": "When the mechanics take the wheel", "page": 26, "blocks": [{"t": "p", "x": "Every social group today has its nerd. The tinkerer, the one who, ever since they were a kid, instead of playing video games spent their time fiddling with the settings."}, {"t": "p", "x": "In the ’90s, many of them became self-taught “programmers”. The «I make websites» crowd. More generally, we can call them the tech-curious. Quick to learn, the first to be amazed and to amaze others. At work, more often than not, they’re the IT people."}, {"t": "p", "x": "But knowing and controlling the AI tool isn’t the same as knowing and controlling the quality of the output. «I made it with AI» doesn’t mean «It’s better with AI», nor even «It’s just as good with AI». This drift has already begun. The person who should validate an output may still know absolutely nothing about AI."}, {"t": "p", "x": "The AI nerd who produces output for the sake of it, for the thrill of being amazed and amazing others, fools themselves into thinking they’re setting a new quality standard and, at worst, that they invented it. The humanistic side of AI, or rather of its outputs, seems a secondary matter compared to the fact that something was made with AI."}, {"t": "p", "x": "What matters, first of all, is being able to say «we’ve got it too», «we’re in too». If technology comes before the product, then everything comes down to fashion, where a label comes before the quality of the product it sells."}, {"t": "p", "x": "The real risk, which is already contaminating communication, is that our taste settles for low-quality outputs, as long as they’re made with AI. Lowering costs and client expectations, slowly. The technical work in the age of its artistic reproducibility."}, {"t": "p", "x": "We need sensibilities that guarantee the quality of what AI produces. Those sensibilities are, and remain, industry expertise, a long way from the technical skills of whoever actually gets their hands on AI platforms. Let’s be clear: the market can do perfectly well without all this sensibility, perhaps, for a while, until the sheen of what is merely “AI-generated” (without expert validation) is recognised as banal (professionals have already noticed, and maybe one day consumers will too)."}, {"t": "p", "x": "If the market is saturated, the budget is tight and the people aren’t really hungry, let them eat AI. Without these sensibilities, over time, AI’s outputs are bound to all look alike."}, {"t": "p", "x": "Only then will it become essential to stand out again."}]}, {"n": 9, "title": "Aranzulla loses his job because of (or thanks to) AI", "sub": "If the internet blows up, at least let’s enjoy the warmth", "page": 28, "blocks": [{"t": "p", "x": "Aranzulla wrote about things that had nothing to do with him. Aranzulla’s website served other purposes. The value lay in the information it offered, not in the place where it was stored."}, {"t": "p", "x": "If the information is extracted (and made even clearer), there’s no need for Aranzulla’s website. But then, if there’s no more Aranzulla, who will produce the information Aranzulla used to produce?"}, {"t": "p", "x": "Maybe it will have to be produced by those who have an interest in that information existing and being clear. They may be parties with material interests, or people who practise “doing for the sake of doing”. The point is that someone else (AI, for example) may manage to make money from somebody’s expertise and passion."}, {"t": "p", "x": "We can imagine that brands will be among the producers of content that is genuinely useful to users in relation to the products they sell. They themselves may govern the conversation around their products («I have to provide information because users look for it, and I want it to be useful and as truthful as possible, because if it isn’t, the truth will come out anyway and it will be even worse. People will talk about it on social media. I, the brand, produce the story – this time necessarily complete and more truthful – that I believe describes my product best; then, in an ideal world, the discussions among web users will be the proof. Their content will have to confirm mine, or I die»)."}, {"t": "p", "x": "That goes for information that isn’t meant to drive users to a website, but only to shape users’ opinions so that they buy certain products/services."}, {"t": "p", "x": "If, instead, the aim is to increase visits to a website/app, then the value must lie in the website/app itself, in the body of information, in the ways of interacting with and consuming the information, which AI can’t deliver in the same way."}, {"t": "h", "x": "Digital spaces as markers of identity"}, {"t": "p", "x": "It must be said that, albeit “lightly”, virtual spaces (websites… social media groups…) preserve something that makes you feel part of a group; they define users’ identity and belonging (even if, in fact, they may be increasingly isolated)."}, {"t": "p", "x": "Visiting one news site rather than another is a choice of belonging (as are the news items social media serve users in their information bubble). Taken to the extreme, a purely AI interaction for finding information completely wipes out this sense of belonging. And so it makes us feel even more alone. That may be a good thing – in the sense that the need to belong may find more concrete ways of being satisfied than today’s. If, instead, we insist on valuing virtual belonging and markers of identity, then we need identity platforms, precisely, that justify the user’s visit not just for the content but for something more."}, {"t": "p", "x": "But the need for identity is perhaps only one of the possible motivations."}, {"t": "h", "x": "From radio to podcasts → from websites to AI"}, {"t": "p", "x": "A similarity worth noting here. Light, ethereal, but I can feel it."}, {"t": "p", "x": "Listening to the radio isn’t like listening to streamed music or a podcast. Listening to the radio makes you feel less alone. When you listen to the radio (which we think of only as a live moment told by hosts/DJs), someone is keeping us company, or at least is talking to us at that very moment. The moment is alive, in the present tense. Every instant is unique. A podcast isn’t. If you too can feel this slight difference between the two channels, then you know what I mean."}, {"t": "p", "x": "Now let’s think of a website and AI. A website, updated by people, with more or less up-to-date content that still interests us, is a cared-for space. Care is an art; it’s passion and affection. A website that people visit can only be a cared-for website. But when we access information/content through a neutral, always identical, isolated environment like the AI interface, even this last sense of human presence, of people taking care of digital spaces, disappears."}, {"t": "p", "x": "If Aranzulla’s website, like others, dies, and (let’s pretend) AI offers the content anyway, it still won’t be good for the end user. Not even the semblance of a human space. Will digital spaces devoted not to interaction but to storytelling, to the expression of their author, cease to exist? It might seem so, but I don’t think so. There will always be people with passion to give away."}, {"t": "p", "x": "The problem, again, is that someone else will make money from it. So far it would seem that anything that is only a “source” is destined to die. Yes, of course, the enthusiasts, those who write for the sake of writing, art for art’s sake… But the worry remains."}, {"t": "p", "x": "So far I’ve only reflected on the digital spaces that give identity, that is, spaces useful to users for seeing content that, taken together, feeds and defines their identity. Let’s look at other kinds of digital spaces that stand out for other reasons:"}, {"t": "h", "x": "Digital sales spaces"}, {"t": "p", "x": "It isn’t essential for the user to go there. What matters is that someone makes purchases (agents too, it doesn’t matter)."}, {"t": "h", "x": "Digital spaces that offer a unique experience (Netflix)"}, {"t": "p", "x": "Consuming the content is the exclusive experience. The quality of the experience is worth the visit."}, {"t": "p", "x": "Aranzulla’s website falls into none of these categories."}, {"t": "p", "x": "Aranzulla’s website had to die. It’s right that it died."}, {"t": "p", "x": "Aranzulla’s website was born older than a book (a printed one, of course)."}, {"t": "p", "x": "At least some people feel nostalgia for the printed book, or find it useful as a physical tool, or give it meanings that go beyond the practical."}, {"t": "p", "x": "Nobody will miss Aranzulla’s website; it wasn’t useful in itself and it wasn’t practical."}, {"t": "p", "x": "It was a website made to be found and to seem “fit for the user’s purpose”."}, {"t": "p", "x": "Aranzulla’s website abused SEO best practices in the same way that tacky sensuality turns a sex scene into a porn film."}, {"t": "p", "x": "Trash TV exists, and the authors who make it are the first to deny that the category even exists. Shows with big ratings that trawl for people seeking escape, plastic dreams, low-cost belonging. Aranzulla’s website is web trash too: it got more views than any challenger by serving crawlers a treacle of tempting keywords, then leaving users to scroll an endless number of times just to find the two lines of information they were looking for."}, {"t": "p", "x": "Now, at last, those two lines of information no longer require wading through the pathetic, tacky rambling that only indexing algorithms like."}, {"t": "p", "x": "It was nice (for Aranzulla) while it lasted. P.S.: Don’t worry, Giallo Zafferano’s turn will come too."}]}];
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const STR={
+ it:{bt:'Dall’incantesimo al metodo',doc:'Dall’incantesimo al metodo · Scritti sull’intelligenza artificiale di Salvatore Mazzacano',
+  subt:'Appunti su una tecnologia di cui parlano tutti, che affascina molti, che pochi padroneggiano e che nessuno comprende del tutto.',
+  read:'Leggi',idx:'Indice',prev:'Pagina precedente',next:'Pagina successiva',lang:'Lingua',lk:'Salvatore Mazzacano su LinkedIn',skip:'Vai al contenuto',
+  cover:'Torna alla copertina',cover_:'Copertina',pages:'Pagine',page:(a,b)=>`Pagina ${a} di ${b}`,wr:(a,b)=>`Scritto ${a} di ${b}`,read_:'già aperto',
+  help:'Usa le frecce o Pagina su e giù per sfogliare. Esc torna all’indice.',
+  idxAnn:'Indice, 9 scritti. Frecce su e giù per muoversi, Invio per aprire.'},
+ en:{bt:'From spell to method',doc:'From spell to method · Writings on artificial intelligence by Salvatore Mazzacano',
+  subt:'Notes on a technology everyone talks about, that fascinates many, that few master and that nobody fully understands.',
+  read:'Read',idx:'Index',prev:'Previous page',next:'Next page',lang:'Language',lk:'Salvatore Mazzacano on LinkedIn',skip:'Skip to content',
+  cover:'Back to the cover',cover_:'Cover',pages:'Pages',page:(a,b)=>`Page ${a} of ${b}`,wr:(a,b)=>`Piece ${a} of ${b}`,read_:'already opened',
+  help:'Use the arrow keys or Page Up and Down to turn pages. Esc goes back to the index.',
+  idxAnn:'Index, 9 pieces. Arrow keys up and down to move, Enter to open.'}
+};
+const MQ=matchMedia('(prefers-reduced-motion: reduce)');let RM=MQ.matches;
+MQ.addEventListener&&MQ.addEventListener('change',e=>{RM=e.matches});
+const T=STR['en'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 B.forEach(c=>{let k=0;c.blocks.forEach(b=>{if(b.t==='ol')b.n=++k})});
 
@@ -202,94 +255,129 @@ function sortLines(H,dur=1000,ld=55){if(RM){heap(H,0);return}const jr=Math.min(1
 
 const pad=n=>String(n).padStart(2,'0');
 const PL='M0 346L113.4 346L113.4 20.4Z',PR='M127.5 20.1L241 346L127.5 346Z';
-const MARK=`<svg viewBox="0 0 241 346" aria-hidden="true"><path d="${PL}"/><path d="${PR}"/></svg>`;
-let UID=0;
+const live=document.getElementById('live');
+let annT=0;const say=t=>{clearTimeout(annT);live.textContent='';annT=setTimeout(()=>{live.textContent=t},60)};
+const store={get(k){try{return JSON.parse(sessionStorage.getItem(k))}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
-/* lettore a pagine con le lettere che si riordinano */
-function Reader(pg,o={}){
+/* lettore a pagine: il livello visivo (lettere animate) è nascosto agli screen reader, che leggono una copia pulita della pagina */
+function Reader(pgv,pgs,o={}){
   const S={ci:0,pi:0,pages:[],H:null,busy:false,open:false};
-  function paint(anim){pg.innerHTML=S.pages[S.pi]||'';S.H=null;
-    if(anim&&!RM){S.H=charify(pg);heap(S.H,1,0);pg.offsetWidth;sortLines(S.H,420,16)}
-    o.onPage&&o.onPage(S)}
-  function open(ci,pi=0){S.open=true;S.ci=ci;S.pages=paginate(B[ci],pg);S.pi=pi<0?S.pages.length-1:Math.min(pi,S.pages.length-1);paint(true)}
+  /* misura un filo più stretta: le lettere separate occupano qualche decimo di pixel in più */
+  const pag=ci=>{pgv.classList.add('m');const r=paginate(B[ci],pgv);pgv.classList.remove('m');return r};
+  function paint(anim){const h=S.pages[S.pi]||'';pgv.innerHTML=h;pgs.innerHTML=h;S.H=null;
+    if(anim&&!RM){S.H=charify(pgv);heap(S.H,1,0);pgv.offsetWidth;sortLines(S.H,420,16)}
+    o.onPage&&o.onPage(S,anim)}
+  function open(ci,pi=0){S.open=true;S.ci=ci;S.pages=pag(ci);S.pi=pi<0?S.pages.length-1:Math.min(pi,S.pages.length-1);paint(true)}
+  function go(ci,pi){if(ci!==S.ci)open(ci,pi);else{S.pi=pi;paint(true)}}
   function step(d){if(!S.open||S.busy)return;let ci=S.ci,pi=S.pi+d;
     if(pi<0){if(ci===0)return;ci--;pi=-1}else if(pi>=S.pages.length){if(ci===B.length-1)return;ci++;pi=0}
-    const go=()=>{if(ci!==S.ci)open(ci,pi);else{S.pi=pi;paint(true)}S.busy=false};
-    S.busy=true;if(RM||!S.H){go();return}
-    heap(S.H,1,150);pg.style.transition='opacity .15s';pg.style.opacity=0;
-    setTimeout(()=>{pg.style.transition='none';pg.style.opacity=1;go()},160)}
-  let lw=0,lh=0;new ResizeObserver(()=>{const w=pg.clientWidth,h=pg.clientHeight;if(!S.open||(w===lw&&h===lh))return;lw=w;lh=h;const f=S.pi/Math.max(1,S.pages.length);S.pages=paginate(B[S.ci],pg);S.pi=Math.min(S.pages.length-1,Math.round(f*S.pages.length));paint(false)}).observe(pg);
-  return{S,open,step,close(){S.open=false}};
+    o.onStep&&o.onStep();
+    S.busy=true;if(RM||!S.H){go(ci,pi);S.busy=false;return}
+    heap(S.H,1,150);pgv.style.transition='opacity .15s';pgv.style.opacity=0;
+    setTimeout(()=>{pgv.style.transition='none';pgv.style.opacity=1;go(ci,pi);S.busy=false},160)}
+  function jump(pi){if(!S.open||S.busy||pi===S.pi)return;S.pi=pi;paint(true)}
+  let lw=0,lh=0;new ResizeObserver(()=>{const w=pgv.clientWidth,h=pgv.clientHeight;if(!S.open||(w===lw&&h===lh))return;lw=w;lh=h;const f=S.pi/Math.max(1,S.pages.length);S.pages=pag(S.ci);S.pi=Math.min(S.pages.length-1,Math.round(f*S.pages.length));paint(false)}).observe(pgv);
+  return{S,open,step,jump,close(){S.open=false}};
 }
-function keyRead(R,e){if(!R.S.open)return;if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){R.step(1);return 1}if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){R.step(-1);return 1}}
-function swipe(el,R){let x0=null,y0=0;el.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY});
-  el.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))R.step(dx<0?1:-1)})}
-function sortIn(el,delay=0,dur=900){if(RM)return;const H=el._H||(el._H=charify(el));heap(H,1,0);el.offsetWidth;setTimeout(()=>sortLines(H,dur,60),delay);return H}
-const counter=S=>`${pad(S.pi+1)} / ${pad(S.pages.length)}`;
 
-
-const ARROW='<svg viewBox="0 0 18 12" aria-hidden="true"><path d="M17 6H1.5M6.5 1L1.5 6l5 5"/></svg>';
-function build(st,set){
-  const sc=document.createElement('div');sc.className='sc cc s0';
-  sc.innerHTML=`<svg class="mt" viewBox="0 0 241 346" aria-hidden="true"><path d="${PL}"/><path d="${PR}"/></svg>
+const ARROW='<svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M17 6H1.5M6.5 1L1.5 6l5 5"/></svg>';
+function build(st){
+  const sc=document.createElement('main');sc.className='sc s0';sc.id='main';sc.tabIndex=-1;
+  sc.innerHTML=`<button class="mt" type="button" tabindex="-1" aria-hidden="true" aria-label="${T.cover}"><svg viewBox="0 0 241 346" aria-hidden="true" focusable="false"><path class="p1" d="${PL}"/><path class="p2" d="${PR}"/></svg></button><p class="mtl" aria-hidden="true">${ARROW.replace('18 12','18 12')}<span>${T.cover_}</span></p>
   <p class="au">SALVATORE MAZZACANO</p>
-  <div class="home"><p class="ht">From spell to method</p><p>Notes on a technology everyone talks about, that fascinates many, that few master and that nobody fully understands.</p><button class="op"><span>Read</span><svg viewBox="0 0 14 34" aria-hidden="true"><path d="M7 0V32M1 26l6 6 6-6"/></svg></button></div>
-  <ol class="ix" aria-label="Index">${B.map((c,i)=>`<li><button data-c="${i}"><i>${pad(c.n)}</i><span>${esc(c.title)}</span></button></li>`).join('')}</ol>
-  <div class="rd"><p class="meta m1"><button class="bk">${ARROW}<span>Index</span></button></p><p class="rh"><span></span></p><div class="pg"></div>
-   <p class="meta m3"><button class="pv" aria-label="Previous page">←</button><span class="pn"></span><button class="nx" aria-label="Next page">→</button></p></div>`;
+  <div class="home"><h1>${T.bt}</h1><p>${T.subt}</p><button class="op" type="button"><span>${T.read}</span><svg viewBox="0 0 14 34" aria-hidden="true" focusable="false"><path d="M7 0V32M1 26l6 6 6-6"/></svg></button></div>
+  <nav class="ixw" aria-labelledby="ixh"><h2 class="sr" id="ixh">${T.idx}</h2><ol class="ix">${B.map((c,i)=>`<li><button type="button" data-c="${i}"><span class="sr">${pad(c.n)}. ${esc(c.title)}</span><i aria-hidden="true">${pad(c.n)}</i><span aria-hidden="true">${esc(c.title)}</span></button></li>`).join('')}</ol></nav>
+  <section class="rd" aria-labelledby="rhh">
+   <p class="meta m1"><button class="bk" type="button">${ARROW}<span>${T.idx}</span></button></p>
+   <h2 class="rh" id="rhh"><span></span></h2>
+   <div class="pg" tabindex="-1" role="region" aria-describedby="pgh"><div class="pgv" aria-hidden="true"></div><div class="pgs sr"></div></div>
+   <p class="sr" id="pgh">${T.help}</p>
+   <div class="pb" aria-hidden="true"><i></i></div>
+   <nav class="meta m3" aria-label="${T.pages}"><button class="pv" type="button" aria-label="${T.prev}">←</button><span class="pn" aria-hidden="true"></span><span class="sr pns"></span><button class="nx" type="button" aria-label="${T.next}">→</button></nav></section>`;
   st.appendChild(sc);
-  const ix=sc.querySelector('.ix'),pg=sc.querySelector('.pg'),pn=sc.querySelector('.pn'),rh=sc.querySelector('.rh span'),op=sc.querySelector('.op'),pv=sc.querySelector('.pv'),nx=sc.querySelector('.nx');
-  const R=Reader(pg,{onPage:S=>{pn.textContent=counter(S);rh.textContent=`${pad(B[S.ci].n)}  ${B[S.ci].title}`;nav(S.ci,`${B[S.ci].title} · From spell to method`);pv.disabled=S.ci===0&&S.pi===0;nx.disabled=S.ci===B.length-1&&S.pi===S.pages.length-1}});
-  /* le lettere dell'indice partono dal pulsante Apri */
+  const $=s=>sc.querySelector(s);
+  const ix=$('.ix'),pg=$('.pg'),pgv=$('.pgv'),pgs=$('.pgs'),pn=$('.pn'),pns=$('.pns'),rh=$('.rh span'),op=$('.op'),pv=$('.pv'),nx=$('.nx'),mt=$('.mt'),bar=$('.pb i');
+  let lastCi=-1;
+  const R=Reader(pgv,pgs,{
+    onPage:(S)=>{const n=S.pages.length;pn.textContent=`${pad(S.pi+1)} / ${pad(n)}`;pns.textContent=T.page(S.pi+1,n);
+    bar.style.width=((S.pi+1)/n*100).toFixed(2)+'%';
+    rh.textContent=`${pad(B[S.ci].n)}  ${B[S.ci].title}`;pg.setAttribute('aria-label',B[S.ci].title);
+    document.title=`${B[S.ci].title} · ${T.bt}`;if(S.ci!==lastCi)nav(S.ci);
+    pv.disabled=S.ci===0&&S.pi===0;nx.disabled=S.ci===B.length-1&&S.pi===n-1;
+    say(S.ci!==lastCi?`${T.wr(S.ci+1,B.length)}: ${B[S.ci].title}. ${T.page(S.pi+1,n)}`:T.page(S.pi+1,n));lastCi=S.ci}});
+  /* le lettere dell'indice partono dal pulsante Leggi */
   let G=null;
-  const prep=()=>{if(G)return;ix.querySelectorAll('span,i').forEach(s=>charify(s));G=[...ix.querySelectorAll('.g')].map(el=>({el}))};
-  const spread=()=>{prep();const r=ix.getBoundingClientRect(),sx=r.width/(ix.offsetWidth||1)||1,o=op.getBoundingClientRect();
+  const prep=()=>{if(G)return;ix.querySelectorAll('[aria-hidden]').forEach(s=>charify(s));G=[...ix.querySelectorAll('.g')].map(el=>({el}))};
+  const spread=()=>{prep();if(RM){settle();return}const r=ix.getBoundingClientRect(),sx=r.width/(ix.offsetWidth||1)||1,o=op.getBoundingClientRect();
     const ox=o.left+o.width/2,oy=o.top+o.height/2;
     G.forEach(c=>{const b=c.el.getBoundingClientRect();c.dx=(ox-(b.left+b.width/2))/sx+(Math.random()-.5)*30;c.dy=(oy-(b.top+b.height/2))/sx+(Math.random()-.5)*14;
       c.el.style.transition='none';c.el.style.transform=`translate(${c.dx.toFixed(1)}px,${c.dy.toFixed(1)}px) rotate(${((Math.random()-.5)*90).toFixed(0)}deg) scale(.5)`;c.el.style.opacity=0});
     ix.offsetWidth;
-    G.forEach(c=>{const d=(Math.random()*420).toFixed(0);c.el.style.transition=RM?'none':`transform 1150ms cubic-bezier(.2,.75,.15,1) ${d}ms,opacity 300ms ${d}ms`;c.el.style.transform='';c.el.style.opacity=1})};
+    G.forEach(c=>{const d=(Math.random()*420).toFixed(0);c.el.style.transition=`transform 1150ms cubic-bezier(.2,.75,.15,1) ${d}ms,opacity 300ms ${d}ms`;c.el.style.transform='';c.el.style.opacity=1})};
   const settle=()=>{prep();G.forEach(c=>{c.el.style.transition='none';c.el.style.transform='';c.el.style.opacity=1})};
   let st_=0;
-  const to=n=>{st_=n;sc.className='sc cc s'+n;set(n)};
-  const home=()=>{R.close();to(0)};
-  const index=(anim)=>{const from=st_;R.close();to(1);if(from===0&&anim!==false)spread();else settle()};
-  const open=(i,now)=>{to(2);nav(i,`${B[i].title} · From spell to method`);setTimeout(()=>R.open(i,0),RM||now?0:450)};
-  const goIdx=a=>{nav(-1,BT);index(a)};
-  addEventListener('popstate',()=>{const seg=decodeURIComponent(location.href.slice(BASE.length)).replace(/\/.*$/,'');const i=SLUG.indexOf(seg);if(i>=0){if(st_!==2||R.S.ci!==i)open(i,true)}else if(st_===2)index(false)});
+  const focus=el=>setTimeout(()=>el&&el.focus({preventScroll:true}),RM?0:60);
+  const to=n=>{st_=n;sc.className='sc s'+n;const on=n===1;mt.tabIndex=on?0:-1;on?mt.removeAttribute('aria-hidden'):mt.setAttribute('aria-hidden','true')};
+  const home=(f=true)=>{R.close();to(0);nav(-1);document.title=T.doc;say(T.bt);if(f)focus(op)};
+  const index=(anim,f=true,ci)=>{const from=st_;R.close();to(1);nav(-1);document.title=`${T.idx} · ${T.bt}`;if(from===0&&anim!==false)spread();else settle();say(T.idxAnn);
+    if(f)focus(ix.querySelector(`[data-c="${ci>=0?ci:0}"]`))};
+  const open=(i,now,pi=0,f=true)=>{to(2);setTimeout(()=>{R.open(i,pi);if(f)focus(pg)},RM||now?0:450)};
+  const back=()=>{const ci=R.S.ci;index(false,true,ci)};
+  addEventListener('popstate',()=>{const seg=decodeURIComponent(location.href.slice(BASE.length)).replace(/\/.*$/,'');const i=SLUG.indexOf(seg);if(i>=0){if(st_!==2||R.S.ci!==i){settle();open(i,true,0,false)}}else if(st_===2)index(false,false)});
   op.onclick=()=>index();
-  
   ix.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b&&st_===1)open(+b.dataset.c)});
-  sc.querySelector('.mt').addEventListener('click',()=>{if(st_===1)home()});
-  sc.querySelector('.bk').onclick=()=>goIdx(false);
+  mt.addEventListener('click',()=>{if(st_===1)home()});
+  $('.bk').onclick=back;
   pv.onclick=()=>R.step(-1);nx.onclick=()=>R.step(1);
-  /* rotellina e trackpad: su/giù e destra/sinistra */
-  /* un gesto = una pagina: il gesto finisce quando la rotellina tace per 240 ms (inerzia compresa) */
+  /* un gesto = una pagina: il gesto finisce quando la rotellina tace per 240 ms */
   let acc=0,fired=false,quiet=0;
   sc.addEventListener('wheel',e=>{e.preventDefault();const d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX;
     clearTimeout(quiet);quiet=setTimeout(()=>{acc=0;fired=false},240);
     if(fired)return;acc+=d;if(Math.abs(acc)<25)return;fired=true;const dir=acc>0?1:-1;
-    if(st_===0&&dir>0)index();else if(st_===1&&dir<0)home();else if(st_===2)R.step(dir)},{passive:false});
-  /* tocco e trascinamento: su/giù e destra/sinistra */
-  let x0=null,y0=0,dx=0,dy=0;
-  sc.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;x0=e.clientX;y0=e.clientY;dx=dy=0;if(st_===2&&pg.contains(e.target))pg.classList.add('drag')});
-  sc.addEventListener('pointermove',e=>{if(x0==null)return;dx=e.clientX-x0;dy=e.clientY-y0;if(pg.classList.contains('drag')){pg.style.transition='none';pg.style.transform=Math.abs(dx)>Math.abs(dy)?`translateX(${dx*.4}px)`:`translateY(${dy*.4}px)`}});
-  const up=e=>{if(x0==null)return;const onPg=pg.classList.contains('drag');x0=null;pg.classList.remove('drag');pg.style.transition='transform .3s cubic-bezier(.2,.75,.15,1)';pg.style.transform='';
+    if(st_===0&&dir>0)index(true,false);else if(st_===1&&dir<0)home(false);else if(st_===2)R.step(dir)},{passive:false});
+  /* tocco e trascinamento */
+  let x0=null,y0=0,dx=0,dy=0,multi=0;
+  sc.addEventListener('pointerdown',e=>{if(e.target.closest('button,a')||!e.isPrimary)return;x0=e.clientX;y0=e.clientY;dx=dy=0;if(st_===2&&pg.contains(e.target))pg.classList.add('drag')});
+  sc.addEventListener('pointermove',e=>{if(x0==null||!e.isPrimary)return;dx=e.clientX-x0;dy=e.clientY-y0;if(pg.classList.contains('drag')&&!RM){pg.style.transition='none';pg.style.transform=Math.abs(dx)>Math.abs(dy)?`translateX(${dx*.4}px)`:`translateY(${dy*.4}px)`}});
+  const up=e=>{if(x0==null)return;const onPg=pg.classList.contains('drag');x0=null;pg.classList.remove('drag');pg.style.transition=RM?'none':'transform .3s cubic-bezier(.2,.75,.15,1)';pg.style.transform='';
+    if(e.type==='pointercancel')return;
     const ax=Math.abs(dx),ay=Math.abs(dy),m=Math.max(ax,ay);
-    if(m>45){const dir=ax>ay?(dx<0?1:-1):(dy<0?1:-1);if(st_===0&&dir>0)index();else if(st_===2)R.step(dir);return}
-    if(m<6&&onPg&&e.type==='pointerup'&&st_===2){const r=pg.getBoundingClientRect();R.step(e.clientX-r.left<r.width*.33?-1:1)}};
+    if(m>45){const dir=ax>ay?(dx<0?1:-1):(dy<0?1:-1);if(st_===0&&dir>0)index(true,false);else if(st_===2)R.step(dir);return}
+    if(m<6&&onPg&&st_===2){const r=pg.getBoundingClientRect();R.step(e.clientX-r.left<r.width*.33?-1:1)}};
   sc.addEventListener('pointerup',up);sc.addEventListener('pointercancel',up);
-  return{go(n){if(n===0)home();else if(n===1){if(st_!==0)home();setTimeout(()=>index(),st_===0?0:500)}else{if(st_===0){index(false)}open(2)}},
-    init(){if(INIT>=0){settle();open(INIT,true)}},
-    key:e=>{if(st_===0&&e.key==='Enter'){index();return 1}if(st_===2&&(e.key==='Escape'||e.key==='Backspace')){goIdx(false);return 1}return keyRead(R,e)}};
+  const items=()=>[...ix.querySelectorAll('button')];
+  const api={
+    state:()=>({st:st_,ci:R.S.ci,f:R.S.pi/Math.max(1,R.S.pages.length)}),
+    restore(s){if(!s||s.st===0){document.title=T.doc;return}settle();if(s.st===1){to(1);document.title=`${T.idx} · ${T.bt}`}else{to(2);R.open(s.ci,0);const p=Math.min(R.S.pages.length-1,Math.round(s.f*R.S.pages.length));if(p)R.jump(p)}},
+    init(){if(INIT>=0){settle();open(INIT,true,0,false)}},
+    skip(){focus(st_===0?op:st_===1?ix.querySelector('button'):pg)},
+    key(e){const t=e.target,ctl=t.closest&&t.closest('button,a,input');
+      if(ctl&&(e.key==='Enter'||e.key===' '))return 0;
+      if(st_===0){if(e.key==='Enter'||e.key==='ArrowDown'||e.key==='PageDown'){index();return 1}return 0}
+      if(st_===1){const L=items(),k=L.indexOf(document.activeElement);
+        if(e.key==='ArrowDown'){L[Math.min(L.length-1,k+1)].focus();return 1}
+        if(e.key==='ArrowUp'){if(k<=0){if(k===0)mt.focus();else L[0].focus()}else L[k-1].focus();return 1}
+        if(e.key==='Home'&&k>=0){L[0].focus();return 1}if(e.key==='End'&&k>=0){L[L.length-1].focus();return 1}
+        if(e.key==='Escape'){home();return 1}return 0}
+      if(st_===2&&R.S.open){
+        if(e.key==='Escape'){back();return 1}
+        if(ctl&&(e.key==='ArrowUp'||e.key==='ArrowDown'))return 0;
+        if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){R.step(1);return 1}
+        if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){R.step(-1);return 1}
+        if(e.key==='Home'){R.jump(0);return 1}if(e.key==='End'){R.jump(R.S.pages.length-1);return 1}}
+      return 0}};
+  return api;
 }
 const app=document.getElementById('app');let I=null;
 const INIT=3,BASE=new URL('../',location.href).href,SLUG=["the-stuff-dreams-are-made-of-is-quite-a-headache", "prompt-boy-prompt", "message-and-or-meaning", "talk-like-you-prompt", "its-not-just-us", "what-to-do-when-anything-can-be-done", "admiration-and-wonder-in-works-made-with-ai", "the-ai-pioneers", "aranzulla-loses-his-job-because-of-or-thanks-to-ai"],BT="From spell to method · Writings on artificial intelligence by Salvatore Mazzacano";
-const ALTB=new URL('../../',location.href).href,ALTS=["la-sostanza-dei-sogni-e-un-bel-mal-di-testa", "prompta-ragazzo-prompta", "messaggio-e-o-significato", "parla-come-prompti", "non-siamo-solo-noi", "cosa-fare-quando-tutto-si-puo-fare", "ammirazione-e-meraviglia-nelle-opere-fatte-con-l-ai", "i-pionieri-dell-ai", "aranzulla-perde-il-lavoro-per-colpa-o-merito-dell-ai"],ls=document.querySelector('.ls a');
-const nav=(i,t)=>{const p=i<0?'':SLUG[i]+'/';document.title=t;if(ls)ls.href=ALTB+(i<0?'':ALTS[i]+'/');try{if(location.protocol.startsWith('http')&&window.top===window&&location.href!==BASE+p)history.pushState(null,'',BASE+p)}catch(e){}};
-document.addEventListener('keydown',e=>{if(I&&I.key(e))e.preventDefault()});
-const start=()=>{I=build(app,()=>{});I.init()};
-document.fonts&&document.fonts.ready?document.fonts.ready.then(start):start();
+const ALTB=new URL('../../',location.href).href,ALTS=["la-sostanza-dei-sogni-e-un-bel-mal-di-testa", "prompta-ragazzo-prompta", "messaggio-e-o-significato", "parla-come-prompti", "non-siamo-solo-noi", "cosa-fare-quando-tutto-si-puo-fare", "ammirazione-e-meraviglia-nelle-opere-fatte-con-l-ai", "i-pionieri-dell-ai", "aranzulla-perde-il-lavoro-per-colpa-o-merito-dell-ai"],lsa=document.querySelector('.ls a'),skip=document.querySelector('.skip'),stc=document.getElementById('st');
+stc.setAttribute('aria-hidden','true');stc.inert=true;
+function nav(i){const p=i<0?'':SLUG[i]+'/';if(lsa)lsa.href=ALTB+(i<0?'':ALTS[i]+'/');if(i<0)document.title=BT;try{if(location.protocol.startsWith('http')&&window.top===window&&location.href!==BASE+p)history.pushState(null,'',BASE+p)}catch(e){}}
+skip.addEventListener('click',e=>{e.preventDefault();I&&I.skip()});
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(I&&I.key(e))e.preventDefault()});
+const start=()=>{I=build(app);I.init()};
+const FL=['400 16px Literata','italic 400 16px Literata','400 16px Jost','500 16px Jost'];
+(document.fonts?Promise.all(FL.map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).catch(()=>0):Promise.resolve()).then(start);
 }
 </script>
 </body>
