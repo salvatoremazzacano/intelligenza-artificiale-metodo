@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://salvatoremazzacano.github.io/intelligenza-artificiale-metodo/sitemap.xml
